@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双葉湊 ラジオドラマ</title>
+<meta name="description" content="双葉湊のラジオドラマ四作品集・全20話">
+<meta name="theme-color" content="#14162b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ラジオドラマ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/*
+VOICE: 深夜ラジオのように静かで温かい。余計な装飾はしない
+IDEA: 夜の机に置いたラジオと、灯りに照らされた文庫本の表紙
+PICTURE: 各作品の水彩表紙そのものが主役。再生画面は表紙を大きく
+COLOUR and TYPE: 藍 #14162b の夜 + 灯り色 #f0b45a + 紙の白。見出しは明朝、本文はゴシック
+LAYOUT: スマホ縦1カラム。下に常駐ミニプレーヤー、タップで全画面プレーヤー
+*/
+:root{color-scheme:dark;--bg:#14162b;--bg2:#1c1f3a;--card:#232745;--line:#33385e;--ink:#efe8db;--mute:#a7a6bd;--amber:#f0b45a;--amber2:#c98b3c;--mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;min-height:100vh;padding-bottom:calc(96px + var(--safe-b))}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);padding:calc(var(--safe-t) + 12px) 0 14px}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:44px}
+.brand{font-family:var(--mincho);font-size:15px;letter-spacing:.08em;color:var(--mute);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--ink);font-weight:600;font-size:17px;margin-right:.5em}
+.back{display:none;width:44px;height:44px;margin-left:-10px;border-radius:50%;align-items:center;justify-content:center}
+body.in-col .back{display:flex}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink);white-space:nowrap;min-height:40px}
+.pill.on{background:var(--amber);border-color:var(--amber);color:#1a1300;font-weight:700}
+h1,h2,h3{font-family:var(--mincho);font-weight:600;margin:0;line-height:1.25;text-wrap:balance}
+.lead{font-family:var(--mincho);font-size:clamp(28px,7vw,40px);line-height:1.15;margin:6px 0 6px}
+.sub{color:var(--mute);font-size:14px}
+.sec{margin:30px 0 12px;font-size:13px;color:var(--mute);letter-spacing:.06em}
+/* resume card */
+.resume{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:14px;align-items:center;background:linear-gradient(120deg,#2b2440,#1f2340);border:1px solid #3a3358;border-radius:18px;padding:12px;margin-top:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.resume img{width:84px;height:84px;border-radius:12px;object-fit:cover}
+.resume .k{font-size:12px;color:var(--amber)}
+.resume .t{font-family:var(--mincho);font-size:17px;line-height:1.35;margin:2px 0 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bar{height:4px;background:#ffffff1f;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amber);border-radius:4px}
+.play-c{width:56px;height:56px;border-radius:50%;background:var(--amber);color:#1a1300;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(240,180,90,.3)}
+/* shelf */
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+@media(min-width:640px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.book{display:block}
+.book .cv{position:relative;aspect-ratio:5/8;border-radius:6px 12px 12px 6px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.45),inset 4px 0 0 rgba(0,0,0,.18)}
+.book .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.book .cv .badge{position:absolute;left:8px;bottom:8px;background:rgba(15,16,32,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;font-size:11px;padding:3px 9px;color:var(--ink)}
+.book h3{font-size:15px;margin:10px 0 2px;line-height:1.35}
+.book .m{font-size:12px;color:var(--mute)}
+.howto{margin:34px 0 0;padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--mute);font-size:14px}
+.howto b{color:var(--ink)}
+/* collection */
+.hero{position:relative;margin:0 -18px;padding:8px 18px 22px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(40px) saturate(1.2);opacity:.35;z-index:-1}
+.hero-in{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:end}
+.hero-in img{width:132px;aspect-ratio:5/8;object-fit:cover;border-radius:5px 10px 10px 5px;box-shadow:0 16px 30px rgba(0,0,0,.5)}
+.hero h1{font-size:clamp(22px,5.6vw,32px)}
+.hero .by{font-size:13px;color:var(--mute);margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--amber);color:#1a1300;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn[disabled]{opacity:.6}
+.eps{list-style:none;margin:8px 0 0;padding:0}
+.ep{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px;border-bottom:1px solid #ffffff12;min-height:64px;width:100%;text-align:left}
+.ep .n{font-family:var(--mincho);font-size:20px;color:var(--mute);text-align:center}
+.ep .ttl{font-family:var(--mincho);font-size:16px;line-height:1.4}
+.ep .meta{font-size:12px;color:var(--mute);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ep .meta .bar{width:80px}
+.ep .done{color:var(--amber)}
+.ep.cur .n,.ep.cur .ttl{color:var(--amber)}
+.ep .dur{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.eq{display:inline-flex;gap:2px;height:14px;align-items:flex-end}.eq i{width:3px;background:var(--amber);animation:eq 1s infinite ease-in-out}.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.paused .eq i{animation:none;height:6px}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:8px}}
+/* mini player */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 10px calc(8px + var(--safe-b));background:rgba(20,22,43,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:none}
+.mini.show{display:block}
+.mini-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:48px minmax(0,1fr) 48px 48px;gap:10px;align-items:center}
+.mini img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.mini .t{font-family:var(--mincho);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .open{text-align:left;display:block;width:100%}
+.ib{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.mini .prog{position:absolute;left:0;right:0;top:-1px;height:2px}.mini .prog i{display:block;height:100%;background:var(--amber)}
+/* full player */
+.full{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;padding:calc(var(--safe-t) + 6px) 0 calc(24px + var(--safe-b))}
+.full.show{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.full{transition:none}}
+.full .bgimg{position:fixed;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.3);opacity:.3;z-index:-1;pointer-events:none}
+.full .wrap{max-width:520px}
+.fhead{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.fhead .c{font-size:13px;color:var(--mute);text-align:center;flex:1;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{width:min(68vw,300px);aspect-ratio:5/8;margin:10px auto 0;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-height:720px){.art{width:min(48vw,200px)}}
+.ftitle{font-family:var(--mincho);font-size:clamp(21px,5.6vw,26px);text-align:center;margin:20px 0 2px;line-height:1.35;text-wrap:balance}
+.fep{text-align:center;color:var(--mute);font-size:13px}
+.seek{margin:18px 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--amber) var(--p,0%),#ffffff2a var(--p,0%))}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#ffffff2a}
+input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--amber)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);margin-top:-6.5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrls{display:flex;align-items:center;justify-content:space-between;margin:12px 4px 0}
+.ctrls .ib{width:56px;height:56px}
+.ctrls .skip{position:relative}
+.ctrls .skip span{position:absolute;font-size:10px;font-weight:700;top:50%;left:50%;transform:translate(-50%,-38%)}
+.big{width:76px!important;height:76px!important;background:var(--amber);color:#1a1300;box-shadow:0 10px 26px rgba(240,180,90,.35)}
+.panel{margin-top:24px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:18px;padding:16px}
+.panel h4{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;align-items:baseline}
+.panel h4 b{font-size:26px;color:var(--amber);font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .pill{flex:1 0 auto;min-width:56px;text-align:center}
+.speed-fine{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-top:12px}
+.speed-fine button{height:44px;border-radius:12px;border:1px solid var(--line);font-size:20px}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(110px + var(--safe-b));transform:translateX(-50%);background:#2e3256;color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1}
+svg{display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="back" id="back" aria-label="作品一覧へ戻る"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="brand"><b>双葉 湊</b>ラジオドラマ</div>
+  <button class="pill" id="installBtn" hidden>ホーム画面に追加</button>
+</div></header>
+
+<main class="wrap" id="view"><p class="sub">読み込み中…</p></main>
+
+<div class="mini" id="mini">
+  <div class="prog"><i id="miniProg"></i></div>
+  <div class="mini-in">
+    <img id="miniArt" alt="">
+    <button class="open" id="miniOpen" aria-label="プレーヤーを開く"><div class="t" id="miniT"></div><div class="s" id="miniS"></div></button>
+    <button class="ib" id="miniBack" aria-label="15秒戻る"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+    <button class="ib" id="miniPlay" aria-label="再生"></button>
+  </div>
+</div>
+
+<section class="full" id="full" aria-label="プレーヤー" aria-hidden="true">
+  <div class="bgimg" id="fullBg"></div>
+  <div class="wrap">
+    <div class="fhead">
+      <button class="ib" id="fullClose" aria-label="閉じる"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="c" id="fullCol"></div>
+      <span style="width:48px"></span>
+    </div>
+    <div class="art"><img id="fullArt" alt=""></div>
+    <div class="ftitle" id="fullT"></div>
+    <div class="fep" id="fullEp"></div>
+    <div class="seek">
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="再生位置">
+      <div class="times"><span id="tCur">0:00</span><span id="tRem">-0:00</span></div>
+    </div>
+    <div class="ctrls">
+      <button class="ib" id="prev" aria-label="前の話"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib skip" id="back15" aria-label="15秒戻る"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>15</span></button>
+      <button class="ib big" id="play" aria-label="再生"></button>
+      <button class="ib skip" id="fwd30" aria-label="30秒進む"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg><span>30</span></button>
+      <button class="ib" id="next" aria-label="次の話"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+
+    <div class="panel">
+      <h4>再生速度 <b id="spVal">1.0×</b></h4>
+      <div class="chips" id="spChips"></div>
+      <div class="speed-fine">
+        <button id="spDown" aria-label="0.05倍遅く">−</button>
+        <input type="range" id="spRange" min="0.5" max="2" step="0.05" value="1" aria-label="再生速度">
+        <button id="spUp" aria-label="0.05倍速く">＋</button>
+      </div>
+      <div class="note">0.5〜2.0倍まで0.05刻みで調整できます。声の高さは変わりません。</div>
+    </div>
+
+    <div class="panel">
+      <h4>おやすみタイマー <span id="slLeft"></span></h4>
+      <div class="chips" id="slChips"></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
