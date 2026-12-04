@@ -18,7 +18,7 @@ const COLS = [
   { id: 'mu', title: '終われない理由と風の吹かない部屋', sub: '三十歳前後のラジオドラマ五選（音楽・実験）', genre: '音楽・実験', eps: [
     ['mu01', '留守番電話の百二十四拍', 564], ['mu02', '音響卓のフェーダーを零にするまで', 523], ['mu03', '終電後の音響卓', 533],
     ['mu04', '風の吹かない部屋の調律', 538], ['mu05', '朝五時の乾燥機と百二十五の鼓動', 551]],
-    extras: [['mu_song1', '終われない理由（Kore de owari ja nai）', 180, '主題歌・男性ボーカル'], ['mu_song2', '風の吹かない部屋', 155, '主題歌・女性ボーカル']] }
+    extras: [['mu_song1', '終われない理由（Kore de owari ja nai）', 180, '男性ボーカル'], ['mu_song2', '風の吹かない部屋', 155, '女性ボーカル']] }
 ];
 // flatten tracks
 const TRACKS = {};
@@ -171,19 +171,17 @@ function renderView() {
       <div class="resume">
         <img src="${sqUrl(lt.col)}" alt="">
         <div><div class="k">続きから再生</div><div class="t">${esc(lt.t)}</div>
-          <div class="sub" style="font-size:12px;margin-bottom:6px">${esc(lt.col.title)}・${esc(lt.label)}</div>
+          <div class="sub" style="font-size:12px;margin-bottom:6px">${esc(lt.label)}・${esc(lt.col.title)}</div>
           <div class="bar"><i style="width:${(trackProgress(lt) * 100).toFixed(1)}%"></i></div></div>
         <button class="play-c" data-resume aria-label="続きから再生">${cur === lt && !A.paused ? IC_PAUSE : IC_PLAY}</button>
       </div>` : '';
     v.innerHTML = `
-      <h1 class="lead">今夜はどれを聴く？</h1>
-      <p class="sub">五つの作品集、全25話。一話あたり約9〜10分。</p>
       ${resume}
-      <div class="sec">作品集</div>
+      <div class="sec">作品集（${COLS.length}）</div>
       <div class="shelf">${COLS.map(c => { const s = colStats(c); return `
         <a class="book" href="#c-${c.id}">
-          <div class="cv"><img src="${coverUrl(c)}" alt="" loading="lazy"><span class="badge">${s.done ? `${s.done}/5話 聴了` : `${c.genre}・全5話`}</span></div>
-          <h3>${esc(c.title)}</h3><div class="m">${esc(c.sub)}・約${mins(s.total)}</div>
+          <div class="cv"><img src="${coverUrl(c)}" alt="" loading="lazy">${s.done ? `<span class="badge">${s.done}/${c.eps.length} 聴了</span>` : ''}</div>
+          <h3>${esc(c.title)}</h3><div class="m">${esc(c.genre)}・約${mins(s.total)}</div>
         </a>`; }).join('')}</div>
       <div class="howto" id="howto"></div>`;
     renderHowto();
@@ -197,14 +195,14 @@ function renderView() {
         : p > 0 ? `<span class="bar"><i style="width:${(p * 100).toFixed(1)}%"></i></span><span>残り${fmt(tr.d * (1 - p))}</span>` : '';
       return `<li><button class="ep${isCur ? ' cur' : ''}${A.paused ? ' paused' : ''}" data-play="${tr.id}">
         <span class="n">${isCur ? '<span class="eq"><i></i><i></i><i></i></span>' : (tr.no || '♪')}</span>
-        <span><div class="ttl">${esc(tr.t)}</div><div class="meta"><span>${esc(tr.label)}</span>${meta}</div></span>
+        <span><div class="ttl">${esc(tr.t)}</div>${tr.extra || meta ? `<div class="meta">${tr.extra ? `<span>${esc(tr.label)}</span>` : ''}${meta}</div>` : ''}</span>
         <span class="dur">${fmt(tr.d)}</span></button></li>`;
     };
     v.innerHTML = `
       <div class="hero"><div class="bgimg" style="background-image:url(${coverUrl(col)})"></div>
         <div class="hero-in"><img src="${coverUrl(col)}" alt="${esc(col.title)}の表紙">
           <div><div class="sub">${esc(col.sub)}</div><h1>${esc(col.title)}</h1>
-          <div class="by">${AUTHOR}・全5話・約${mins(s.total)}${s.done ? `・${s.done}話聴了` : ''}</div></div></div>
+          <div class="by">全${col.eps.length}話・約${mins(s.total)}${s.done ? `・${s.done}話聴了` : ''}</div></div></div>
         <div class="acts">
           <button class="btn" data-play="${nx.id}">${IC_PLAY.replace(/26/g, '18')}${started ? `続きから（${nx.label}）` : '第1話から再生'}</button>
           <button class="btn ghost" id="dlBtn" data-dl="${col.id}">${IC_DL}<span>オフライン保存</span></button>
@@ -237,7 +235,7 @@ function renderPlayer() {
   $('#fullBg').style.backgroundImage = `url(${coverUrl(cur.col)})`;
   $('#fullCol').textContent = cur.col.title;
   $('#fullT').textContent = cur.t;
-  $('#fullEp').textContent = `${cur.label}　${AUTHOR}`;
+  $('#fullEp').textContent = cur.label;
   const list = cur.col.list, i = list.indexOf(cur);
   $('#prev').disabled = false; $('#next').disabled = i === list.length - 1; $('#next').style.opacity = i === list.length - 1 ? .35 : 1;
   renderPlayState(); renderTime();
@@ -263,7 +261,8 @@ function renderTime() {
 }
 const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
 function renderSpeed() {
-  $('#spVal').textContent = (Number.isInteger(speed) ? speed.toFixed(1) : String(speed)) + '×';
+  const sv = (Number.isInteger(speed) ? speed.toFixed(1) : String(speed)) + '×';
+  $('#spVal').textContent = sv; $('#spVal2').textContent = sv;
   $('#spRange').value = speed;
   $('#spRange').style.setProperty('--p', ((speed - 0.5) / 1.5 * 100) + '%');
   $('#spChips').innerHTML = SPEEDS.map(s => `<button class="pill${Math.abs(s - speed) < 0.001 ? ' on' : ''}" data-sp="${s}">${Number.isInteger(s) ? s.toFixed(1) : s}×</button>`).join('');
@@ -272,10 +271,13 @@ function renderSpeed() {
 const SLEEPS = [['off', 'オフ'], [15, '15分'], [30, '30分'], [45, '45分'], [60, '60分'], ['ep', 'この話の終わり']];
 function renderSleep() {
   $('#slChips').innerHTML = SLEEPS.map(([k, l]) => `<button class="pill${(sleepMode === k || (k === 'off' && !sleepMode)) ? ' on' : ''}" data-sl="${k}">${l}</button>`).join('');
-  $('#slLeft').textContent = sleepMode && sleepMode !== 'ep' ? `残り ${fmt((sleepEnd - Date.now()) / 1000)}` : '';
+  const left = sleepMode && sleepMode !== 'ep' ? fmt((sleepEnd - Date.now()) / 1000) : '';
+  $('#slLeft').textContent = left ? `残り ${left}` : '';
+  $('#slBtn').textContent = sleepMode === 'ep' ? 'この話まで' : left ? `残り ${left}` : 'タイマー';
+  $('#slOpen').classList.toggle('on', !!sleepMode);
 }
 function openFull() { $('#full').classList.add('show'); $('#full').setAttribute('aria-hidden', 'false'); history.pushState({ full: 1 }, ''); }
-function closeFull(fromPop) { if (!$('#full').classList.contains('show')) return; $('#full').classList.remove('show'); $('#full').setAttribute('aria-hidden', 'true'); if (!fromPop && history.state && history.state.full) history.back(); }
+function closeFull(fromPop) { if (!$('#full').classList.contains('show')) return; hideSheet(); $('#full').classList.remove('show'); $('#full').setAttribute('aria-hidden', 'true'); if (!fromPop && history.state && history.state.full) history.back(); }
 window.addEventListener('popstate', () => closeFull(true));
 
 let toastT;
@@ -325,7 +327,7 @@ document.addEventListener('click', e => {
   if (t.dataset.play) { const tr = TRACKS[t.dataset.play]; if (cur === tr) toggle(); else load(tr, true); renderView(); }
   else if (t.hasAttribute('data-resume')) { const tr = TRACKS[last]; if (cur === tr) toggle(); else load(tr, true); }
   else if (t.dataset.sp) setSpeed(parseFloat(t.dataset.sp));
-  else if (t.dataset.sl) setSleep(t.dataset.sl === 'off' || t.dataset.sl === 'ep' ? t.dataset.sl : parseInt(t.dataset.sl, 10));
+  else if (t.dataset.sl) { hideSheet(); } if (t.dataset.sl) setSleep(t.dataset.sl === 'off' || t.dataset.sl === 'ep' ? t.dataset.sl : parseInt(t.dataset.sl, 10));
   else if (t.dataset.dl) download(COLS.find(c => c.id === t.dataset.dl), t);
 });
 $('#back').onclick = () => { location.hash = ''; };
@@ -334,13 +336,19 @@ $('#miniPlay').onclick = toggle; $('#miniBack').onclick = () => seekBy(-15);
 $('#fullClose').onclick = () => closeFull(false);
 $('#play').onclick = toggle; $('#back15').onclick = () => seekBy(-15); $('#fwd30').onclick = () => seekBy(30);
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-$('#spDown').onclick = () => setSpeed(speed - 0.05); $('#spUp').onclick = () => setSpeed(speed + 0.05);
+$('#spDown').onclick = $('#spDown2').onclick = () => setSpeed(speed - 0.05);
+$('#spUp').onclick = $('#spUp2').onclick = () => setSpeed(speed + 0.05);
+let openSheet = null;
+function showSheet(id) { hideSheet(); openSheet = $(id); openSheet.classList.add('show'); $('#scrim').classList.add('show'); }
+function hideSheet() { if (openSheet) openSheet.classList.remove('show'); openSheet = null; $('#scrim').classList.remove('show'); }
+$('#spOpen').onclick = () => showSheet('#spSheet'); $('#slOpen').onclick = () => showSheet('#slSheet');
+$('#scrim').onclick = hideSheet; document.querySelectorAll('[data-close]').forEach(b => b.onclick = hideSheet);
 $('#spRange').oninput = e => setSpeed(parseFloat(e.target.value));
 const sk = $('#seek');
 sk.addEventListener('input', () => { dragging = true; const d = A.duration || (cur && cur.d) || 0; sk.style.setProperty('--p', sk.value / 10 + '%'); $('#tCur').textContent = fmt(d * sk.value / 1000); });
 sk.addEventListener('change', () => { const d = A.duration || 0; if (d) A.currentTime = d * sk.value / 1000; dragging = false; posState(); persist(); });
 window.addEventListener('hashchange', () => { closeFull(true); renderView(); scrollTo(0, 0); });
-document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowLeft') seekBy(-15); else if (e.key === 'ArrowRight') seekBy(30); else if (e.key === 'Escape') closeFull(false); });
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowLeft') seekBy(-15); else if (e.key === 'ArrowRight') seekBy(30); else if (e.key === 'Escape') { if (openSheet) hideSheet(); else closeFull(false); } });
 
 // install prompt (Android/Chrome)
 let deferred = null;

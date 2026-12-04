@@ -40,9 +40,9 @@ body.in-col .back{display:flex}
 h1,h2,h3{font-family:var(--mincho);font-weight:600;margin:0;line-height:1.25;text-wrap:balance}
 .lead{font-family:var(--mincho);font-size:clamp(28px,7vw,40px);line-height:1.15;margin:6px 0 6px}
 .sub{color:var(--mute);font-size:14px}
-.sec{margin:30px 0 12px;font-size:13px;color:var(--mute);letter-spacing:.06em}
+.sec{margin:22px 0 12px;font-size:13px;color:var(--mute);letter-spacing:.06em}
 /* resume card */
-.resume{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:14px;align-items:center;background:linear-gradient(120deg,#2b2440,#1f2340);border:1px solid #3a3358;border-radius:18px;padding:12px;margin-top:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.resume{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:14px;align-items:center;background:linear-gradient(120deg,#2b2440,#1f2340);border:1px solid #3a3358;border-radius:18px;padding:12px;margin-top:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .resume img{width:84px;height:84px;border-radius:12px;object-fit:cover}
 .resume .k{font-size:12px;color:var(--amber)}
 .resume .t{font-family:var(--mincho);font-size:17px;line-height:1.35;margin:2px 0 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -50,7 +50,7 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;margin:0;line-height:1.25;tex
 .play-c{width:56px;height:56px;border-radius:50%;background:var(--amber);color:#1a1300;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(240,180,90,.3)}
 /* shelf */
 .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
-@media(min-width:640px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.shelf{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 .book{display:block}
 .book .cv{position:relative;aspect-ratio:5/8;border-radius:6px 12px 12px 6px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.45),inset 4px 0 0 rgba(0,0,0,.18)}
 .book .cv img{width:100%;height:100%;object-fit:cover;display:block}
@@ -93,20 +93,20 @@ h1,h2,h3{font-family:var(--mincho);font-weight:600;margin:0;line-height:1.25;tex
 .mini .open{text-align:left;display:block;width:100%}
 .ib{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .mini .prog{position:absolute;left:0;right:0;top:-1px;height:2px}.mini .prog i{display:block;height:100%;background:var(--amber)}
-/* full player */
-.full{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;padding:calc(var(--safe-t) + 6px) 0 calc(24px + var(--safe-b))}
+/* full player: one screen, no scroll */
+.full{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:hidden;height:100vh;height:100dvh;transform:translateY(100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s;padding:calc(var(--safe-t) + 4px) 0 calc(12px + var(--safe-b));display:flex;flex-direction:column}
 .full.show{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.full{transition:none}}
-.full .bgimg{position:fixed;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.3);opacity:.3;z-index:-1;pointer-events:none}
-.full .wrap{max-width:520px}
-.fhead{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.full .bgimg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.3);opacity:.3;z-index:-1;pointer-events:none}
+.full .wrap{max-width:520px;width:100%;flex:1;min-height:0;display:flex;flex-direction:column}
+.fhead{display:flex;align-items:center;justify-content:space-between;min-height:48px;flex:none}
 .fhead .c{font-size:13px;color:var(--mute);text-align:center;flex:1;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.art{width:min(68vw,300px);aspect-ratio:5/8;margin:10px auto 0;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.55)}
-.art img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-height:720px){.art{width:min(48vw,200px)}}
-.ftitle{font-family:var(--mincho);font-size:clamp(21px,5.6vw,26px);text-align:center;margin:20px 0 2px;line-height:1.35;text-wrap:balance}
-.fep{text-align:center;color:var(--mute);font-size:13px}
-.seek{margin:18px 0 0}
+.art{flex:1 1 auto;min-height:72px;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.art img{height:100%;max-height:420px;max-width:100%;aspect-ratio:5/8;object-fit:cover;display:block;border-radius:6px 14px 14px 6px;box-shadow:0 20px 44px rgba(0,0,0,.55)}
+.fmeta{flex:none;text-align:center;margin-top:10px}
+.ftitle{font-family:var(--mincho);font-size:clamp(19px,5.4vw,24px);line-height:1.3;text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fep{color:var(--mute);font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seek{flex:none;margin:10px 0 0}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--amber) var(--p,0%),#ffffff2a var(--p,0%))}
 input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:#ffffff2a}
@@ -114,21 +114,36 @@ input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:v
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);margin-top:-6.5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
 .times{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
-.ctrls{display:flex;align-items:center;justify-content:space-between;margin:12px 4px 0}
-.ctrls .ib{width:56px;height:56px}
+.ctrls{flex:none;display:flex;align-items:center;justify-content:space-between;margin:4px 2px 0}
+.ctrls .ib{width:52px;height:52px}
 .ctrls .skip{position:relative}
 .ctrls .skip span{position:absolute;font-size:10px;font-weight:700;top:50%;left:50%;transform:translate(-50%,-38%)}
-.big{width:76px!important;height:76px!important;background:var(--amber);color:#1a1300;box-shadow:0 10px 26px rgba(240,180,90,.35)}
-.panel{margin-top:24px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:18px;padding:16px}
-.panel h4{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;align-items:baseline}
-.panel h4 b{font-size:26px;color:var(--amber);font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:700}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips .pill{flex:1 0 auto;min-width:56px;text-align:center}
+.big{width:72px!important;height:72px!important;background:var(--amber);color:#1a1300;box-shadow:0 10px 26px rgba(240,180,90,.35)}
+.tools{flex:none;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.spd{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;height:52px}
+.spd button{height:50px;font-size:22px;color:var(--ink)}
+.spd .v{font-weight:700;font-size:18px;color:var(--amber);font-variant-numeric:tabular-nums;line-height:1.1;text-align:center}
+.spd .v small{display:block;font-size:10px;color:var(--mute);font-weight:400}
+.tool{display:flex;align-items:center;justify-content:center;gap:6px;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;height:52px;font-size:14px;white-space:nowrap}
+.tool.on{border-color:var(--amber);color:var(--amber)}
+@media (max-height:640px){.fhead{min-height:40px}.ctrls .ib{width:46px;height:46px}.big{width:62px!important;height:62px!important}.tools{margin-top:8px}.spd,.tool{height:46px}.spd button{height:44px}.ftitle{font-size:18px;-webkit-line-clamp:1}.seek{margin-top:6px}}
+/* bottom sheets inside the player */
+.scrim{position:absolute;inset:0;background:rgba(5,6,15,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.show{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#1f2240;border-radius:20px 20px 0 0;padding:14px 18px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform .25s ease;max-width:560px;margin:0 auto;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.sheet.show{transform:none}
+@media (prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
+.sheet h4{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--mute);display:flex;justify-content:space-between;align-items:baseline}
+.sheet h4 b{font-size:26px;color:var(--amber);font-variant-numeric:tabular-nums;font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.chips .pill{text-align:center}
 .speed-fine{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-top:12px}
 .speed-fine button{height:44px;border-radius:12px;border:1px solid var(--line);font-size:20px}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
+.sheet .done{margin-top:14px;width:100%;height:46px;border-radius:12px;background:#ffffff14;font-size:15px}
 .toast{position:fixed;left:50%;bottom:calc(110px + var(--safe-b));transform:translateX(-50%);background:#2e3256;color:var(--ink);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
 .toast.show{opacity:1}
+.full.show~.toast{bottom:auto;top:calc(var(--safe-t) + 56px)}
 svg{display:block}
 </style>
 </head>
@@ -160,35 +175,43 @@ svg{display:block}
       <span style="width:48px"></span>
     </div>
     <div class="art"><img id="fullArt" alt=""></div>
-    <div class="ftitle" id="fullT"></div>
-    <div class="fep" id="fullEp"></div>
+    <div class="fmeta"><div class="ftitle" id="fullT"></div><div class="fep" id="fullEp"></div></div>
     <div class="seek">
       <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="再生位置">
       <div class="times"><span id="tCur">0:00</span><span id="tRem">-0:00</span></div>
     </div>
     <div class="ctrls">
-      <button class="ib" id="prev" aria-label="前の話"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-      <button class="ib skip" id="back15" aria-label="15秒戻る"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>15</span></button>
+      <button class="ib" id="prev" aria-label="前の話"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib skip" id="back15" aria-label="15秒戻る"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><span>15</span></button>
       <button class="ib big" id="play" aria-label="再生"></button>
-      <button class="ib skip" id="fwd30" aria-label="30秒進む"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg><span>30</span></button>
-      <button class="ib" id="next" aria-label="次の話"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button class="ib skip" id="fwd30" aria-label="30秒進む"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg><span>30</span></button>
+      <button class="ib" id="next" aria-label="次の話"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
     </div>
-
-    <div class="panel">
-      <h4>再生速度 <b id="spVal">1.0×</b></h4>
-      <div class="chips" id="spChips"></div>
-      <div class="speed-fine">
-        <button id="spDown" aria-label="0.05倍遅く">−</button>
-        <input type="range" id="spRange" min="0.5" max="2" step="0.05" value="1" aria-label="再生速度">
-        <button id="spUp" aria-label="0.05倍速く">＋</button>
+    <div class="tools">
+      <div class="spd">
+        <button id="spDown2" aria-label="0.05倍遅く">−</button>
+        <button class="v" id="spOpen" aria-label="再生速度を選ぶ"><span id="spVal2">1.0×</span><small>再生速度</small></button>
+        <button id="spUp2" aria-label="0.05倍速く">＋</button>
       </div>
-      <div class="note">0.5〜2.0倍まで0.05刻みで調整できます。声の高さは変わりません。</div>
+      <button class="tool" id="slOpen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span id="slBtn">タイマー</span></button>
     </div>
-
-    <div class="panel">
-      <h4>おやすみタイマー <span id="slLeft"></span></h4>
-      <div class="chips" id="slChips"></div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="spSheet" role="dialog" aria-label="再生速度">
+    <h4>再生速度 <b id="spVal">1.0×</b></h4>
+    <div class="chips" id="spChips"></div>
+    <div class="speed-fine">
+      <button id="spDown" aria-label="0.05倍遅く">−</button>
+      <input type="range" id="spRange" min="0.5" max="2" step="0.05" value="1" aria-label="再生速度">
+      <button id="spUp" aria-label="0.05倍速く">＋</button>
     </div>
+    <div class="note">0.5〜2.0倍まで0.05刻み。声の高さは変わりません。</div>
+    <button class="done" data-close>閉じる</button>
+  </div>
+  <div class="sheet" id="slSheet" role="dialog" aria-label="おやすみタイマー">
+    <h4>おやすみタイマー <span id="slLeft"></span></h4>
+    <div class="chips" id="slChips"></div>
+    <button class="done" data-close>閉じる</button>
   </div>
 </section>
 
