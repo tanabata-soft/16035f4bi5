@@ -2,6 +2,10 @@
 'use strict';
 const AUTHOR = '双葉 湊';
 const COLS = [
+  { id: 'sj', title: '静寂が鳴るまえに', sub: 'AIラジオドラマ厳選五作品集', genre: '新作', eps: [
+    ['sj01', '自動音声アンケート、はいなら一番', 624], ['sj02', '検認音声、残り再生回数一回', 644], ['sj03', '四階で鳴る過積載ブザー', 614],
+    ['sj04', '消えゆく言葉の買取所', 566], ['sj05', '時報のあいだに、さようなら', 648]],
+    extras: [['sj_bgm', 'Midnight Paper Walls', 181, 'BGM']] },
   { id: 'sf', title: '優しい嘘の翻訳機', sub: 'SFラジオドラマ厳選五作品集', genre: 'SF', eps: [
     ['sf01', '拍動の誤訳', 540], ['sf02', '零点〇〇四秒の既読', 556], ['sf03', '黒箱の通訳官', 496],
     ['sf04', '夫婦の同時通訳イヤホン', 486], ['sf05', '百年目の「おかえりなさい」', 529]] },
@@ -173,7 +177,7 @@ function renderView() {
       </div>` : '';
     v.innerHTML = `
       <h1 class="lead">今夜はどれを聴く？</h1>
-      <p class="sub">四つの作品集、全20話。一話あたり約9分。</p>
+      <p class="sub">五つの作品集、全25話。一話あたり約9〜10分。</p>
       ${resume}
       <div class="sec">作品集</div>
       <div class="shelf">${COLS.map(c => { const s = colStats(c); return `
@@ -207,7 +211,7 @@ function renderView() {
         </div>
       </div>
       <ul class="eps">${col.eps.map(row).join('')}</ul>
-      ${col.extras.length ? `<div class="sec">主題歌</div><ul class="eps">${col.extras.map(row).join('')}</ul>` : ''}`;
+      ${col.extras.length ? `<div class="sec">${col.extras.every(x => x.label === 'BGM') ? 'BGM' : '主題歌'}</div><ul class="eps">${col.extras.map(row).join('')}</ul>` : ''}`;
     checkDownloaded(col);
   }
 }
