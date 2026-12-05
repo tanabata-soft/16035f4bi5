@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>双葉湊 ラジオドラマ</title>
 <meta name="description" content="双葉湊のラジオドラマ五作品集・全25話">
 <meta name="theme-color" content="#14162b">
@@ -23,7 +23,9 @@ LAYOUT: スマホ縦1カラム。下に常駐ミニプレーヤー、タップ�
 */
 :root{color-scheme:dark;--bg:#14162b;--bg2:#1c1f3a;--card:#232745;--line:#33385e;--ink:#efe8db;--mute:#a7a6bd;--amber:#f0b45a;--amber2:#c98b3c;--mincho:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;--sans:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);overflow-x:hidden}
+html{background:var(--bg);overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,a,input{touch-action:pan-y}
+input[type=range]{touch-action:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;min-height:100vh;padding-bottom:calc(96px + var(--safe-b))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}

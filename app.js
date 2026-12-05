@@ -355,6 +355,17 @@ let deferred = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; $('#installBtn').hidden = false; });
 $('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; $('#installBtn').hidden = true; };
 
+// ---------- no zoom (pinch / double-tap), incl. iOS Safari which ignores user-scalable=no ----------
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+let lastTouchEnd = 0;
+document.addEventListener('touchend', e => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 350 && e.cancelable) { e.preventDefault(); const t = e.target.closest('button,a,[data-play],[data-resume],[data-sp],[data-sl],[data-dl]'); if (t) t.click(); }
+  lastTouchEnd = now;
+}, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault(), { passive: false });
+
 // ---------- boot ----------
 renderView(); renderSpeed(); renderSleep();
 if (last && TRACKS[last]) {

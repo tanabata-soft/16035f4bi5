@@ -1,5 +1,5 @@
 // Service worker: app shell offline + downloaded audio served from cache (with Range support)
-const SHELL = 'rd-shell-v4';
+const SHELL = 'rd-shell-v5';
 const AUDIO = 'rd-audio-v1';
 const SHELL_FILES = [
   './', './index.html', './app.js', './manifest.webmanifest',
