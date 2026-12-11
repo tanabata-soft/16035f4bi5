@@ -2,6 +2,10 @@
 'use strict';
 const AUTHOR = '双葉 湊';
 const COLS = [
+  { id: 'kz', title: '声の隙間に、夜が聴く', sub: 'ラジオドラマ厳選五選', genre: '深夜ラジオ', eps: [
+    ['kz01', '受話器越しの心肺蘇生', 491], ['kz02', '銀河一くだらない自動航行', 606], ['kz03', '微弱能力者登録簿', 415],
+    ['kz04', '時報のあいだに、さようなら', 393], ['kz05', '睡眠導入アプリの囁き', 341]],
+    extras: [['kz_end', '午前三時のダイヤル', 116, 'エンドロール']] },
   { id: 'st', title: '第2回埼玉ラジオドラマコンテスト 候補作五選', sub: '一般部門 応募候補', genre: 'コンテスト候補', eps: [
     ['st01', '新郎とは、三回しか話していない', 471], ['st02', 'レジの金が、三千円だけ多い', 399], ['st03', 'いつも助かっています', 295],
     ['st04', '銀河一くだらない自動航行', 509], ['st05', '胸骨圧迫、継続中', 431]] },
@@ -216,7 +220,7 @@ function renderView() {
         </div>
       </div>
       <ul class="eps">${col.eps.map(row).join('')}</ul>
-      ${col.extras.length ? `<div class="sec">${col.extras.every(x => x.label === 'BGM') ? 'BGM' : '主題歌'}</div><ul class="eps">${col.extras.map(row).join('')}</ul>` : ''}`;
+      ${col.extras.length ? `<div class="sec">${col.extras.every(x => x.label === 'BGM') ? 'BGM' : col.extras.every(x => x.label === 'エンドロール') ? 'エンドロール' : '主題歌'}</div><ul class="eps">${col.extras.map(row).join('')}</ul>` : ''}`;
     checkDownloaded(col);
   }
 }

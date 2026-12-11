@@ -1,10 +1,10 @@
 // Service worker: app shell offline + downloaded audio served from cache (with Range support)
-const SHELL = 'rd-shell-v7';
+const SHELL = 'rd-shell-v8';
 const AUDIO = 'rd-audio-v1';
 const SHELL_FILES = [
   './', './index.html', './app.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon.png',
-  './covers/st.jpg', './covers/st_sq.jpg', './covers/mo.jpg', './covers/mo_sq.jpg', './covers/sj.jpg', './covers/sj_sq.jpg', './covers/sf.jpg', './covers/gk.jpg', './covers/ps.jpg', './covers/mu.jpg',
+  './covers/kz.jpg', './covers/kz_sq.jpg', './covers/st.jpg', './covers/st_sq.jpg', './covers/mo.jpg', './covers/mo_sq.jpg', './covers/sj.jpg', './covers/sj_sq.jpg', './covers/sf.jpg', './covers/gk.jpg', './covers/ps.jpg', './covers/mu.jpg',
   './covers/sf_sq.jpg', './covers/gk_sq.jpg', './covers/ps_sq.jpg', './covers/mu_sq.jpg'
 ];
 
